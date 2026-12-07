@@ -1,0 +1,212 @@
+@import 'tailwindcss';
+
+:root {
+  /* Surfaces — Warm mineral paper & rag sheet */
+  --bg-canvas: #f4f1ea;
+  --bg-surface: #fdfcf8;
+  --bg-subtle: #eae5da;
+  --bg-elevated: #ffffff;
+
+  /* Ink — Deep carbon & warm graphite */
+  --ink-primary: #141413;
+  --ink-secondary: #534f48;
+  --ink-tertiary: #756f66;
+
+  /* Borders & Hairlines — 1px Swiss grid rules */
+  --border-hairline: #d8d2c5;
+  --border-strong: #9f988b;
+
+  /* Sharp Purposeful Accent — Proofreader's Vermilion */
+  --accent-primary: #c43b27;
+  --accent-primary-hover: #a7301e;
+  --accent-primary-foreground: #fdfcf8;
+  --accent-tint: #f8e9e5;
+  --accent-tint-foreground: #8c2617;
+
+  /* Semantic Verification Tokens */
+  --status-confirmed-fg: #1b5436;
+  --status-confirmed-bg: #e7f1ea;
+  --status-confirmed-border: #b8d6c2;
+  --status-confirmed-mark: #267349;
+
+  --status-unclear-fg: #874f00;
+  --status-unclear-bg: #faf0d7;
+  --status-unclear-border: #dfc284;
+  --status-unclear-mark: #b86e00;
+
+  --status-missing-fg: #45423d;
+  --status-missing-bg: #ebe6dc;
+  --status-missing-border: #ccc5b7;
+  --status-missing-mark: #7d776c;
+
+  --status-danger-fg: #9f221b;
+  --status-danger-bg: #fae9e7;
+  --status-danger-border: #e5b2ae;
+
+  /* Type Scale */
+  --text-display: clamp(1.875rem, 2.6vw, 2.5rem);
+  --text-title: 1.375rem;
+  --text-heading: 1.125rem;
+  --text-reading: 1.0625rem;
+  --text-body: 1rem;
+  --text-meta: 0.875rem;
+  --text-micro: 0.75rem;
+
+  /* Spacing & 8px-Grid Geometry */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --radius-sharp: 2px;
+  --radius-frame: 4px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-enter: 280ms;
+
+  /* Semantic bridge for Tailwind utility aliases */
+  --background: var(--bg-canvas);
+  --foreground: var(--ink-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--ink-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: var(--accent-primary-foreground);
+  --secondary: var(--bg-subtle);
+  --secondary-foreground: var(--ink-primary);
+  --muted: var(--bg-subtle);
+  --muted-foreground: var(--ink-secondary);
+  --accent: var(--accent-tint);
+  --accent-foreground: var(--accent-tint-foreground);
+  --destructive: var(--status-danger-fg);
+  --destructive-foreground: var(--bg-elevated);
+  --border: var(--border-hairline);
+  --input: var(--border-strong);
+  --ring: var(--accent-primary);
+  --radius: var(--radius-frame);
+}
+
+@theme inline {
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: var(--radius-sharp);
+  --radius-md: var(--radius-frame);
+  --radius-lg: var(--radius-frame);
+}
+
+@layer base {
+  * {
+    border-color: var(--border-hairline);
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile rag-paper sheet with restrained hairline framing */
+.paper-sheet {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 0 rgba(20, 20, 19, 0.04);
+}
+
+/* Subtle graph-ruled studio workbench rule */
+.workbench-rule {
+  background-image: linear-gradient(to right, var(--border-hairline) 1px, transparent 1px);
+  background-size: 24px 100%;
+}
+
+@keyframes spastata-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: spastata-enter var(--duration-enter) var(--ease-editorial) both;
+}
+
+.animate-enter-delayed {
+  animation: spastata-enter var(--duration-enter) var(--ease-editorial) 60ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-enter-delayed {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .paper-sheet {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,78 @@
+import type { ClientQuestion, QuestionPriority, Requirement } from '../src/lib/types';
+import type { MissingDetectionRecord } from './missingDecisions';
+
+const PRIORITY_ORDER: Record<QuestionPriority, number> = {
+  high: 0,
+  medium: 1,
+  low: 2,
+};
+
+function inferUnclearPriority(req: Requirement): QuestionPriority {
+  const cat = req.category.toLowerCase();
+  if (cat === 'timeline' || cat === 'scope') {
+    return 'high';
+  }
+  return 'medium';
+}
+
+/**
+ * Generates deduplicated, prioritized client questions from Unclear and Missing items.
+ * Targets 5–8 high-value questions when many gaps exist while retaining high-priority blockers first.
+ */
+export function generateClientQuestions(
+  requirements: readonly Requirement[],
+  missingRecords: readonly MissingDetectionRecord[],
+  maxQuestions = 8,
+): ClientQuestion[] {
+  const candidates: Array<Omit<ClientQuestion, 'id'>> = [];
+  const seenRelatedIds = new Set<string>();
+  const seenQuestions = new Set<string>();
+
+  for (const record of missingRecords) {
+    const normalizedQ = record.suggestedQuestion.trim().toLowerCase();
+    if (seenRelatedIds.has(record.decision.id) || seenQuestions.has(normalizedQ)) {
+      continue;
+    }
+    seenRelatedIds.add(record.decision.id);
+    seenQuestions.add(normalizedQ);
+
+    candidates.push({
+      question: record.suggestedQuestion,
+      priority: record.decision.priority,
+      explanation: record.decision.explanation,
+      relatedItemId: record.decision.id,
+    });
+  }
+
+  for (const req of requirements) {
+    if (req.classification !== 'Unclear' || !req.suggestedClarification) {
+      continue;
+    }
+
+    const questionText = req.sourceQuote
+      ? `${req.suggestedClarification} (Regarding "${req.sourceQuote}")`
+      : req.suggestedClarification;
+    const normalizedQ = questionText.trim().toLowerCase();
+
+    if (seenRelatedIds.has(req.id) || seenQuestions.has(normalizedQ)) {
+      continue;
+    }
+    seenRelatedIds.add(req.id);
+    seenQuestions.add(normalizedQ);
+
+    candidates.push({
+      question: questionText,
+      priority: inferUnclearPriority(req),
+      explanation: req.explanation,
+      relatedItemId: req.id,
+    });
+  }
+
+  candidates.sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]);
+
+  const capped = candidates.slice(0, maxQuestions);
+  return capped.map((item, idx) => ({
+    id: `q-${idx + 1}`,
+    ...item,
+  }));
+}

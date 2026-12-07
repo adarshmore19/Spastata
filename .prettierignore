@@ -1,0 +1,6 @@
+dist/
+coverage/
+.vercel/
+node_modules/
+package-lock.json
+
