@@ -7,10 +7,25 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
- * Serves /api/analyze locally during `npm run dev` so full-stack testing works
+ * Serves /api/* locally during `npm run dev` so full-stack testing works
  * without requiring Vercel CLI login. Never bundled into production `dist/`.
  */
 function localApiDevPlugin(): Plugin {
+  const ALLOWED_ROUTES = new Set([
+    'analyze',
+    'auth',
+    'projects',
+    'analyses',
+    'versions',
+    'share',
+    'portal',
+    'activity',
+    'scope',
+    'specs',
+    'documents',
+    'integrations',
+  ]);
+
   return {
     name: 'spastata-local-api-dev',
     configureServer(server) {
@@ -21,8 +36,19 @@ function localApiDevPlugin(): Plugin {
         }
       }
 
-      server.middlewares.use('/api/analyze', async (req, res, next) => {
+      server.middlewares.use('/api', async (req, res, next) => {
         if (!req.url) return next();
+
+        const urlObj = new URL(req.url, 'http://localhost');
+        const routeName = urlObj.pathname.replace(/^\/+/, '').split('/')[0] ?? '';
+        if (!ALLOWED_ROUTES.has(routeName)) {
+          return next();
+        }
+
+        const query: Record<string, string> = {};
+        for (const [k, v] of urlObj.searchParams.entries()) {
+          query[k] = v;
+        }
 
         let rawBody = '';
         req.on('data', (chunk: Buffer) => {
@@ -30,7 +56,7 @@ function localApiDevPlugin(): Plugin {
         });
         req.on('end', async () => {
           try {
-            const { default: handler } = (await server.ssrLoadModule('/api/analyze.ts')) as {
+            const { default: handler } = (await server.ssrLoadModule(`/api/${routeName}.ts`)) as {
               default: (vReq: unknown, vRes: unknown) => Promise<void>;
             };
 
@@ -46,6 +72,7 @@ function localApiDevPlugin(): Plugin {
             const vercelReq = {
               method: req.method,
               headers: req.headers,
+              query,
               body: parsedBody,
             };
 
@@ -85,6 +112,17 @@ export default defineConfig({
     alias: {
       '@': path.resolve(__dirname, './src'),
       '@rules': path.resolve(__dirname, './rules'),
+    },
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom'],
+          'supabase-vendor': ['@supabase/supabase-js'],
+          'validation-vendor': ['zod'],
+        },
+      },
     },
   },
 });

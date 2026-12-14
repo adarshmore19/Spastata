@@ -248,9 +248,9 @@ export function extractExplicitDetails(
     }
   }
 
-  // 4. Explicit quantities (pages, features, users, roles, endpoints, screens, articles, etc.)
+  // 4. Explicit quantities (pages, features, users, roles, endpoints, screens, articles, deliverables, etc.)
   const quantityRegex = new RegExp(
-    `(?<![\\p{L}\\p{N}])(?<num>\\d+|${NUMBER_WORD_PATTERN})(?:-|\\s+)(?:[a-z]+\\s+)?(?<noun>pages?|features?|users?|roles?|endpoints?|screens?|articles?|posts?|concepts?|revisions?|modules?|languages?|templates?|items?|staff)\\b`,
+    `(?<![\\p{L}\\p{N}])(?<num>\\d+|${NUMBER_WORD_PATTERN})(?:-|\\s+)(?:(?!(?:and|or|with|for|by|in|on|at|of|to|from|using|via|into|over|under|per|${NUMBER_WORD_PATTERN}|pages|features|users|roles|endpoints|screens|articles|posts|concepts|revisions|modules|languages|templates|items|staff|tutorials|studies|slides|workflows|deliverables|views|components|integrations)\\b)[a-z]+\\s+){0,2}?(?<noun>pages?|features?|roles?|users?(?!\\s+roles?)|endpoints?|screens?|articles?|posts?|concepts?|revisions?|modules?|languages?|templates?|items?|staff|tutorials?|studies?|slides?|workflows?|deliverables?|views?|components?|integrations?)\\b`,
     'giu',
   );
   for (const match of originalText.matchAll(quantityRegex)) {

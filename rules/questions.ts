@@ -1,4 +1,9 @@
-import type { ClientQuestion, QuestionPriority, Requirement } from '../src/lib/types';
+import type {
+  ClientQuestion,
+  ContradictionFinding,
+  QuestionPriority,
+  Requirement,
+} from '../src/lib/types';
 import type { MissingDetectionRecord } from './missingDecisions';
 
 const PRIORITY_ORDER: Record<QuestionPriority, number> = {
@@ -16,17 +21,37 @@ function inferUnclearPriority(req: Requirement): QuestionPriority {
 }
 
 /**
- * Generates deduplicated, prioritized client questions from Unclear and Missing items.
+ * Generates deduplicated, prioritized client questions from Unclear, Missing, and Conflict items.
  * Targets 5–8 high-value questions when many gaps exist while retaining high-priority blockers first.
  */
 export function generateClientQuestions(
   requirements: readonly Requirement[],
   missingRecords: readonly MissingDetectionRecord[],
   maxQuestions = 8,
+  conflicts: readonly ContradictionFinding[] = [],
 ): ClientQuestion[] {
   const candidates: Array<Omit<ClientQuestion, 'id'>> = [];
   const seenRelatedIds = new Set<string>();
   const seenQuestions = new Set<string>();
+
+  for (const conflict of conflicts) {
+    if (conflict.resolutionStatus !== 'unresolved') {
+      continue;
+    }
+    const normalizedQ = conflict.recommendedQuestion.trim().toLowerCase();
+    if (seenRelatedIds.has(conflict.id) || seenQuestions.has(normalizedQ)) {
+      continue;
+    }
+    seenRelatedIds.add(conflict.id);
+    seenQuestions.add(normalizedQ);
+
+    candidates.push({
+      question: conflict.recommendedQuestion,
+      priority: conflict.severity === 'low' ? 'medium' : 'high',
+      explanation: conflict.explanation,
+      relatedItemId: conflict.id,
+    });
+  }
 
   for (const record of missingRecords) {
     const normalizedQ = record.suggestedQuestion.trim().toLowerCase();

@@ -15,6 +15,8 @@ const buttonVariants = cva(
           'border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]/60',
         ghost:
           'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]',
+        destructive:
+          'border border-[var(--status-danger-border)] bg-[var(--status-danger-fg)] text-[var(--bg-elevated)] hover:opacity-90',
       },
       size: {
         default: 'h-10 px-4 py-2 text-sm',

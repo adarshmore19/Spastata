@@ -25,5 +25,5 @@
       "@rules/*": ["./rules/*"]
     }
   },
-  "include": ["src", "api", "rules", "tests", "vite.config.ts", "vitest.config.ts"]
+  "include": ["src", "api", "rules", "evaluation", "tests", "vite.config.ts", "vitest.config.ts"]
 }

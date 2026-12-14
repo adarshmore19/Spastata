@@ -1,5 +1,9 @@
 import { z } from 'zod';
-import { ProjectTypeSchema } from '../../lib/schemas';
+import {
+  ConflictCategorySchema,
+  ConflictSeveritySchema,
+  ProjectTypeSchema,
+} from '../../lib/schemas';
 
 /**
  * Strips HTML tags and control characters from untrusted model strings
@@ -59,8 +63,20 @@ export const AIExtractedItemSchema = z.object({
   suggestedClarification: optionalSanitizedString(300),
 });
 
+export const AIConflictProposalSchema = z.object({
+  category: ConflictCategorySchema,
+  severity: ConflictSeveritySchema,
+  firstStatement: sanitizedString(240),
+  secondStatement: sanitizedString(240),
+  firstQuote: z.string().trim().min(1).max(500),
+  secondQuote: z.string().trim().min(1).max(500),
+  explanation: sanitizedString(500),
+  recommendedQuestion: sanitizedString(300),
+});
+
 export const AIExtractionOutputSchema = z.object({
   items: z.array(AIExtractedItemSchema).max(40),
+  conflicts: z.array(AIConflictProposalSchema).max(20).optional(),
   context: z.object({
     projectType: ProjectTypeSchema.nullable(),
     summary: sanitizedString(500),
@@ -68,4 +84,5 @@ export const AIExtractionOutputSchema = z.object({
 });
 
 export type AIExtractedItem = z.infer<typeof AIExtractedItemSchema>;
+export type AIConflictProposalItem = z.infer<typeof AIConflictProposalSchema>;
 export type AIExtractionOutput = z.infer<typeof AIExtractionOutputSchema>;

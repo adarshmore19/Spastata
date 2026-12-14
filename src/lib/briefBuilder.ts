@@ -29,8 +29,12 @@ export function buildBriefFromAnalysis(
   requirements: readonly Requirement[],
   missingDecisions: readonly MissingDecision[],
 ): ProjectBrief {
-  const confirmedItems = requirements.filter((item) => item.classification === 'Confirmed');
-  const unclearItems = requirements.filter((item) => item.classification === 'Unclear');
+  const confirmedItems = requirements.filter(
+    (item) => item.classification === 'Confirmed' && item.approvalStatus !== 'Rejected',
+  );
+  const unclearItems = requirements.filter(
+    (item) => item.classification === 'Unclear' && item.approvalStatus !== 'Rejected',
+  );
 
   const deliverables = confirmedItems
     .filter((item) => DELIVERABLE_CATEGORIES.has(item.category.toLowerCase()))
@@ -87,6 +91,7 @@ export function deriveDeliverablesFromAnalysis(
   const confirmedDeliverables = requirements.filter(
     (item) =>
       item.classification === 'Confirmed' &&
+      item.approvalStatus !== 'Rejected' &&
       DELIVERABLE_CATEGORIES.has(item.category.toLowerCase()),
   );
 

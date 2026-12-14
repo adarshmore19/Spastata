@@ -1,11 +1,13 @@
 import { buildBriefFromAnalysis } from '../src/lib/briefBuilder';
 import { AnalysisResultSchema, ProjectTypeSchema } from '../src/lib/schemas';
-import type { AnalysisResult, ProjectType, Requirement } from '../src/lib/types';
+import type { AnalysisResult, ProjectType } from '../src/lib/types';
+import { detectIntraRequestContradictions } from './contradictions';
 import { deduplicateMissingDecisions, deduplicateRequirements } from './deduplicate';
 import { extractDeterministicSignals, extractExplicitDetails } from './extractors';
 import { detectMissingDecisionsWithTemplates } from './missingDecisions';
 import { generateClientQuestions } from './questions';
 import { verifyRequirementsQuotes, type CandidateRequirement } from './quoteVerifier';
+import { applyRequirementTraceability, buildTrustSummary } from './traceability';
 import { detectVagueTerms } from './vagueTerms';
 
 function extractExplicitResponsibilityClauses(text: string): CandidateRequirement[] {
@@ -92,19 +94,32 @@ export function analyzeRequest(
     extractedEntities,
   );
 
-  // 9. Deduplicate requirements and missing decisions
-  const requirements: Requirement[] = deduplicateRequirements(verified);
+  // 9. Deduplicate requirements & missing decisions, then assign stable REQ-XXX traceability
+  const dedupedRequirements = deduplicateRequirements(verified);
   const missingDecisions = deduplicateMissingDecisions(missingRecords.map((r) => r.decision));
+  const deterministicTimestamp = `${new Date().toISOString().slice(0, 10)}T00:00:00.000Z`;
+  const requirements = applyRequirementTraceability(dedupedRequirements, missingDecisions, {
+    sourceDocumentId: 'initial-request',
+    defaultOrigin: 'Rules',
+    timestamp: deterministicTimestamp,
+  });
+
   const missingRecordMap = new Map(missingRecords.map((r) => [r.decision.id, r]));
   const dedupedMissingRecords = missingDecisions
     .map((decision) => missingRecordMap.get(decision.id))
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 
-  // 10. Generate prioritized client questions
-  const questions = generateClientQuestions(requirements, dedupedMissingRecords);
+  // 9b. Detect internal contradictions within the request
+  const conflicts = detectIntraRequestContradictions(originalText, extractedEntities);
 
-  // 11. Build structured brief & final AnalysisResult
+  // 10. Generate prioritized client questions
+  const questions = generateClientQuestions(requirements, dedupedMissingRecords, 8, conflicts);
+
+  // 11. Build structured brief, trust summary & final AnalysisResult
   const brief = buildBriefFromAnalysis(validatedType, requirements, missingDecisions);
+  const trustSummary = buildTrustSummary(requirements, missingDecisions, conflicts, verification, {
+    rulesOnlyFallback: true,
+  });
 
   const result: AnalysisResult = {
     originalText,
@@ -114,6 +129,8 @@ export function analyzeRequest(
     requirements,
     missingDecisions,
     extractedEntities,
+    conflicts,
+    trustSummary,
     questions,
     brief,
     verification,

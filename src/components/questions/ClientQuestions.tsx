@@ -1,12 +1,15 @@
 import { useState } from 'react';
-import { Check, Copy, Pencil, X } from 'lucide-react';
+import { Check, Copy, Link2, Lock, Pencil, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import type { ClientQuestion, QuestionPriority } from '@/lib/types';
+import { buildAnswerSheetUrl, copyTextWithFallback } from '@/lib/answerSheet';
+import type { ClientQuestion, ProjectType, QuestionPriority } from '@/lib/types';
 
 interface ClientQuestionsProps {
   questions: readonly ClientQuestion[];
+  projectType?: ProjectType;
   relatedLabels: ReadonlyMap<string, string>;
   onUpdateQuestion: (id: string, questionText: string) => void;
   onNotify: (title: string, tone?: 'default' | 'error') => void;
@@ -25,6 +28,7 @@ const PRIORITY_GROUPS: ReadonlyArray<{
 
 export function ClientQuestions({
   questions,
+  projectType = 'website',
   relatedLabels,
   onUpdateQuestion,
   onNotify,
@@ -32,6 +36,8 @@ export function ClientQuestions({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftText, setDraftText] = useState('');
+  const [answerSheetUrl, setAnswerSheetUrl] = useState<string | null>(null);
+  const [sheetError, setSheetError] = useState<string | null>(null);
 
   function toggleSelection(id: string) {
     setSelectedIds((prev) => {
@@ -51,14 +57,31 @@ export function ClientQuestions({
       .map((q, idx) => `${idx + 1}. [${q.priority.toUpperCase()}] ${q.question}`)
       .join('\n');
 
-    try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error('Clipboard API unavailable');
-      }
-      await navigator.clipboard.writeText(formatted);
+    const ok = await copyTextWithFallback(formatted);
+    if (ok) {
       onNotify(`Copied ${label} to clipboard`);
-    } catch {
+    } else {
       onNotify(`Could not copy ${label}.`, 'error');
+    }
+  }
+
+  async function handleGenerateAnswerSheet() {
+    const targetQuestions = selectedQuestions.length > 0 ? selectedQuestions : questions;
+    if (targetQuestions.length === 0) return;
+    setSheetError(null);
+    try {
+      const origin =
+        typeof window !== 'undefined' ? window.location.origin : 'https://spastata.vercel.app';
+      const url = buildAnswerSheetUrl(origin, projectType, targetQuestions, relatedLabels);
+      setAnswerSheetUrl(url);
+      await copyTextWithFallback(url);
+      onNotify(
+        `Generated client answer sheet link (${targetQuestions.length} question(s)) in URL fragment`,
+      );
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unable to generate answer sheet link.';
+      setSheetError(msg);
+      onNotify(msg, 'error');
     }
   }
 
@@ -75,6 +98,12 @@ export function ClientQuestions({
   }
 
   const selectedQuestions = questions.filter((q) => selectedIds.has(q.id));
+  const questionCodeById = new Map<string, string>(
+    questions.map((q, idx) => [
+      q.id,
+      /^Q-\d{3,}$/i.test(q.id) ? q.id.toUpperCase() : `Q-${String(idx + 1).padStart(3, '0')}`,
+    ]),
+  );
 
   return (
     <section
@@ -110,6 +139,18 @@ export function ClientQuestions({
           <Button
             type="button"
             disabled={questions.length === 0}
+            onClick={() => void handleGenerateAnswerSheet()}
+          >
+            <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>
+              Generate Answer Sheet Link (
+              {selectedQuestions.length > 0 ? selectedQuestions.length : questions.length})
+            </span>
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={questions.length === 0}
             onClick={() => void copyQuestions(questions, 'all client questions')}
           >
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
@@ -129,7 +170,88 @@ export function ClientQuestions({
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Copy selected ({selectedQuestions.length})</span>
           </Button>
+          {questions.length > 0 ? (
+            <div className="flex items-center justify-between pt-1 text-xs">
+              <button
+                type="button"
+                className="cursor-pointer font-mono-meta text-[var(--ink-secondary)] underline hover:text-[var(--ink-primary)]"
+                onClick={() => setSelectedIds(new Set(questions.map((q) => q.id)))}
+              >
+                Select all
+              </button>
+              <button
+                type="button"
+                className="cursor-pointer font-mono-meta text-[var(--ink-secondary)] underline hover:text-[var(--ink-primary)]"
+                onClick={() => setSelectedIds(new Set())}
+              >
+                Clear selection
+              </button>
+            </div>
+          ) : null}
         </div>
+
+        {sheetError ? (
+          <div
+            role="alert"
+            className="rounded-[2px] border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] p-3 text-xs text-[var(--status-danger-fg)]"
+          >
+            {sheetError}
+          </div>
+        ) : null}
+
+        {answerSheetUrl ? (
+          <div
+            data-testid="generated-answer-sheet-box"
+            className="space-y-2 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 text-xs"
+          >
+            <div className="flex items-center gap-1.5 font-mono-meta font-semibold text-[var(--ink-primary)] uppercase">
+              <Lock className="h-3 w-3 text-[var(--status-confirmed-fg)]" aria-hidden="true" />
+              <span>Zero-server #fragment link</span>
+            </div>
+            <label htmlFor="answer-sheet-share-url" className="sr-only">
+              Generated client answer sheet URL
+            </label>
+            <Input
+              id="answer-sheet-share-url"
+              readOnly
+              value={answerSheetUrl}
+              className="font-mono text-[11px]"
+            />
+            <div className="flex items-center justify-between gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  void copyTextWithFallback(answerSheetUrl).then((ok) => {
+                    onNotify(
+                      ok
+                        ? 'Copied answer sheet link to clipboard'
+                        : 'Copy answer sheet link manually',
+                      ok ? 'default' : 'error',
+                    );
+                  });
+                }}
+              >
+                <Copy className="h-3 w-3" aria-hidden="true" />
+                <span>Copy link</span>
+              </Button>
+              <a
+                href={answerSheetUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono-meta text-[11px] text-[var(--accent-primary)] underline"
+              >
+                Open sheet
+              </a>
+            </div>
+            <p className="text-[11px] leading-relaxed text-[var(--ink-secondary)]">
+              Questions live only in the URL <code className="font-mono-meta">#fragment</code> and
+              are not sent to the server. Note that shared URLs still remain in browser history or
+              screenshots.
+            </p>
+          </div>
+        ) : null}
       </aside>
 
       <div className="paper-sheet rounded-[4px] p-6 lg:col-span-8">
@@ -210,6 +332,9 @@ export function ClientQuestions({
                                 ) : (
                                   <>
                                     <p className="text-base font-medium leading-snug text-[var(--ink-primary)]">
+                                      <span className="mr-2 font-mono-meta text-xs text-[var(--ink-tertiary)]">
+                                        {questionCodeById.get(q.id)}
+                                      </span>
                                       {q.question}
                                     </p>
                                     {relatedLabel ? (

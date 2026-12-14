@@ -1,36 +1,70 @@
-import { Copy, Download, FileText, Printer } from 'lucide-react';
+import { Copy, Download, FileDown, FileText, Printer } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { copyTextWithFallback } from '@/lib/answerSheet';
 import {
+  downloadBriefPdfFile,
   downloadMarkdownFile,
   formatBriefAsMarkdown,
   formatBriefAsPlainText,
 } from '@/lib/exportBrief';
-import type { ClientQuestion, DeliverableItem, ProjectBrief } from '@/lib/types';
+import type {
+  ClientQuestion,
+  ContradictionFinding,
+  DeliverableItem,
+  ProjectBrief,
+  Requirement,
+  SessionBriefVersion,
+} from '@/lib/types';
 
 interface ExportMenuProps {
   brief: ProjectBrief;
   deliverables: readonly DeliverableItem[];
   questions: readonly ClientQuestion[];
+  versions?: readonly SessionBriefVersion[];
+  unclearRequirements?: readonly Requirement[];
+  conflicts?: readonly ContradictionFinding[];
   onNotify: (title: string, tone?: 'default' | 'error') => void;
 }
 
-export function ExportMenu({ brief, deliverables, questions, onNotify }: ExportMenuProps) {
+export function ExportMenu({
+  brief,
+  deliverables,
+  questions,
+  versions = [],
+  unclearRequirements,
+  conflicts,
+  onNotify,
+}: ExportMenuProps) {
+  const exportOptions = {
+    versions,
+    unclearRequirements,
+    conflicts,
+  };
+
   async function copyToClipboard(content: string, label: string) {
-    try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error('Clipboard API unavailable');
-      }
-      await navigator.clipboard.writeText(content);
+    const ok = await copyTextWithFallback(content);
+    if (ok) {
       onNotify(`Copied ${label} to clipboard`);
-    } catch {
+    } else {
       onNotify(`Could not copy ${label}. Please check browser clipboard permissions.`, 'error');
     }
   }
 
   function handleDownloadMarkdown() {
-    const markdown = formatBriefAsMarkdown(brief, deliverables, questions);
+    const markdown = formatBriefAsMarkdown(brief, deliverables, questions, exportOptions);
     downloadMarkdownFile(markdown, `spastata-${brief.projectType}-brief.md`);
     onNotify('Downloaded Markdown brief (.md)');
+  }
+
+  function handleDownloadPdf() {
+    downloadBriefPdfFile(
+      brief,
+      deliverables,
+      questions,
+      exportOptions,
+      `spastata-${brief.projectType}-brief.pdf`,
+    );
+    onNotify('Downloaded PDF brief (.pdf)');
   }
 
   return (
@@ -45,7 +79,7 @@ export function ExportMenu({ brief, deliverables, questions, onNotify }: ExportM
         size="sm"
         onClick={() =>
           void copyToClipboard(
-            formatBriefAsPlainText(brief, deliverables, questions),
+            formatBriefAsPlainText(brief, deliverables, questions, exportOptions),
             'plain text brief',
           )
         }
@@ -60,7 +94,7 @@ export function ExportMenu({ brief, deliverables, questions, onNotify }: ExportM
         size="sm"
         onClick={() =>
           void copyToClipboard(
-            formatBriefAsMarkdown(brief, deliverables, questions),
+            formatBriefAsMarkdown(brief, deliverables, questions, exportOptions),
             'Markdown brief',
           )
         }
@@ -72,6 +106,11 @@ export function ExportMenu({ brief, deliverables, questions, onNotify }: ExportM
       <Button type="button" variant="outline" size="sm" onClick={handleDownloadMarkdown}>
         <Download className="h-3.5 w-3.5" aria-hidden="true" />
         <span>Export .md</span>
+      </Button>
+
+      <Button type="button" variant="outline" size="sm" onClick={handleDownloadPdf}>
+        <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Export .pdf</span>
       </Button>
 
       <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>

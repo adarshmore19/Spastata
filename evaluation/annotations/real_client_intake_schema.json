@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "targetCount": 20,
+  "collectedCount": 0,
+  "shortfall": 20,
+  "status": "pending_real_external_contributions",
+  "note": "No real external client requests have been contributed with PII-anonymisation sign-off in this workspace. Do not mix synthetic held_out benchmark items into real client counts.",
+  "requiredRecordFields": {
+    "id": "real-01",
+    "contributorPermissionConfirmed": true,
+    "piiRedacted": true,
+    "confidentialInfoRemoved": true,
+    "projectType": "website | app | design | content | other",
+    "anonymisedText": "string",
+    "annotatorIds": ["annotator-a", "annotator-b"],
+    "adjudicatedAt": "ISO-8601 timestamp"
+  },
+  "entries": []
+}

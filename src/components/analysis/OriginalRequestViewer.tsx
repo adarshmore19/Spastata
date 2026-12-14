@@ -1,12 +1,19 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { buildHighlightedSegments } from '@/lib/quoteUtils';
-import type { Requirement } from '@/lib/types';
+import type { Requirement, SourceSpan } from '@/lib/types';
 import { cn } from '@/lib/utils';
+
+export interface FocusedEvidenceQuote {
+  quote: string;
+  span?: SourceSpan;
+  label: string;
+}
 
 interface OriginalRequestViewerProps {
   originalText: string;
   requirements: readonly Requirement[];
   activeRequirementId: string | null;
+  focusedQuote?: FocusedEvidenceQuote | null;
   onSelectRequirement: (requirementId: string) => void;
 }
 
@@ -14,25 +21,55 @@ export function OriginalRequestViewer({
   originalText,
   requirements,
   activeRequirementId,
+  focusedQuote,
   onSelectRequirement,
 }: OriginalRequestViewerProps) {
+  const activeSpanRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (activeRequirementId || focusedQuote) {
+      activeSpanRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    }
+  }, [activeRequirementId, focusedQuote]);
+
+  const effectiveRequirements = useMemo(() => {
+    if (!focusedQuote) return requirements;
+    const focusReq: Requirement = {
+      id: '__focused_quote__',
+      category: 'conflict',
+      classification: 'Unclear',
+      label: focusedQuote.label,
+      sourceQuote: focusedQuote.quote,
+      explanation: focusedQuote.label,
+      verificationStatus: 'verified',
+      sourceSpan: focusedQuote.span,
+    };
+    return [...requirements, focusReq];
+  }, [focusedQuote, requirements]);
+
   const segments = useMemo(
-    () => buildHighlightedSegments(originalText, requirements),
-    [originalText, requirements],
+    () => buildHighlightedSegments(originalText, effectiveRequirements),
+    [effectiveRequirements, originalText],
   );
 
   const reqLabelMap = useMemo(() => {
     const map = new Map<string, string>();
-    for (const req of requirements) {
+    for (const req of effectiveRequirements) {
       map.set(req.id, req.label);
     }
     return map;
-  }, [requirements]);
+  }, [effectiveRequirements]);
 
-  const activeRequirement = useMemo(
-    () => requirements.find((req) => req.id === activeRequirementId) ?? null,
-    [activeRequirementId, requirements],
-  );
+  const activeRequirement = useMemo(() => {
+    if (focusedQuote) {
+      return {
+        label: focusedQuote.label,
+        sourceQuote: focusedQuote.quote,
+        classification: 'Conflict' as const,
+      };
+    }
+    return requirements.find((req) => req.id === activeRequirementId) ?? null;
+  }, [activeRequirementId, focusedQuote, requirements]);
 
   return (
     <aside
@@ -70,7 +107,9 @@ export function OriginalRequestViewer({
       {activeRequirement && activeRequirement.sourceQuote ? (
         <div className="mt-4 flex items-center justify-between gap-3 border-l-2 border-[var(--accent-primary)] bg-[var(--accent-tint)] px-3.5 py-2.5 text-xs">
           <span className="truncate font-medium text-[var(--accent-tint-foreground)]">
-            Focused: {activeRequirement.label}
+            Focused:{' '}
+            {'id' in activeRequirement && activeRequirement.id ? `${activeRequirement.id} · ` : ''}
+            {activeRequirement.label}
           </span>
           <span className="font-mono-meta shrink-0 text-[11px] text-[var(--accent-tint-foreground)] uppercase">
             {activeRequirement.classification}
@@ -88,8 +127,13 @@ export function OriginalRequestViewer({
           }
 
           const isActive =
-            activeRequirementId !== null && segment.requirementIds.includes(activeRequirementId);
-          const primaryId = segment.requirementIds[0]!;
+            (focusedQuote !== null &&
+              focusedQuote !== undefined &&
+              segment.requirementIds.includes('__focused_quote__')) ||
+            (activeRequirementId !== null && segment.requirementIds.includes(activeRequirementId));
+          const primaryId =
+            segment.requirementIds.find((id) => id !== '__focused_quote__') ??
+            segment.requirementIds[0]!;
           const labels = segment.requirementIds
             .map((id) => reqLabelMap.get(id))
             .filter(Boolean)
@@ -98,6 +142,7 @@ export function OriginalRequestViewer({
           return (
             <button
               key={`${segment.start}-${segment.end}`}
+              ref={isActive ? activeSpanRef : undefined}
               type="button"
               onClick={() => onSelectRequirement(primaryId)}
               title={labels || undefined}

@@ -14,9 +14,13 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "evaluate": "node evaluation/evaluation_runner/cli.mjs",
+    "seed:demo": "node scripts/seed-demo.ts",
+    "reset:demo": "node scripts/seed-demo.ts --reset"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.511.0",

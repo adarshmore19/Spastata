@@ -2,42 +2,56 @@ import { AlertTriangle, Check, CheckCircle2, MessageSquarePlus, X } from 'lucide
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import type { ReplyMergeProposal } from '@/lib/types';
+import type { ReplyMergeProposal, SessionBriefVersion } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { SessionBriefHistoryPanel } from './SessionBriefHistoryPanel';
 
 interface ClientReplyMergeProps {
   replyText: string;
   proposals: readonly ReplyMergeProposal[];
+  activeReplyRound?: number;
+  sessionVersions?: readonly SessionBriefVersion[];
   onReplyTextChange: (value: string) => void;
   onAnalyzeReply: () => void;
   onApprove: (proposalId: string) => void;
+  onApproveAll?: () => void;
   onReject: (proposalId: string) => void;
+  onClearSessionHistory?: () => void;
 }
 
 export function ClientReplyMerge({
   replyText,
   proposals,
+  activeReplyRound = 1,
+  sessionVersions = [],
   onReplyTextChange,
   onAnalyzeReply,
   onApprove,
+  onApproveAll,
   onReject,
+  onClearSessionHistory,
 }: ClientReplyMergeProps) {
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     onAnalyzeReply();
   }
 
+  const pendingCount = proposals.filter((p) => p.status === 'pending').length;
+
   return (
     <section aria-label="Client reply merge" className="mx-auto max-w-4xl space-y-6">
       <div className="paper-sheet rounded-[4px] p-6">
-        <div className="border-b border-[var(--border-hairline)] pb-4">
-          <h2 className="font-display text-xl font-medium text-[var(--ink-primary)]">
-            Merge client reply
-          </h2>
-          <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-            Paste a follow-up answer from the client. Proposed requirements and contradictions stay
-            pending until you explicitly approve them.
-          </p>
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
+          <div>
+            <h2 className="font-display text-xl font-medium text-[var(--ink-primary)]">
+              Merge client reply
+            </h2>
+            <p className="mt-1 text-sm text-[var(--ink-secondary)]">
+              Paste a follow-up message or a formatted SPASTATA CLIENT REPLY answer sheet. Proposed
+              requirements and contradictions stay pending until you explicitly approve them.
+            </p>
+          </div>
+          <Badge variant="outline">Reply round {activeReplyRound}</Badge>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
@@ -52,7 +66,7 @@ export function ClientReplyMerge({
               id="client-reply-input"
               value={replyText}
               onChange={(e) => onReplyTextChange(e.target.value)}
-              placeholder='Paste the client reply — e.g. "We need 8 pages, and we&#39;ll provide the content."'
+              placeholder='Paste the client reply — e.g. "We need 8 pages, and we&#39;ll provide the content." or paste SPASTATA CLIENT REPLY text.'
               className="min-h-[110px]"
             />
           </div>
@@ -68,13 +82,21 @@ export function ClientReplyMerge({
 
       {proposals.length > 0 ? (
         <div className="paper-sheet rounded-[4px]">
-          <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-5 py-3.5">
             <h3 className="font-mono-meta text-xs font-semibold tracking-wider text-[var(--ink-primary)] uppercase">
               Proposed updates ({proposals.length})
             </h3>
-            <span className="font-mono-meta text-xs text-[var(--ink-tertiary)]">
-              User approval required
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono-meta text-xs text-[var(--ink-tertiary)]">
+                User approval required
+              </span>
+              {pendingCount > 1 && onApproveAll ? (
+                <Button type="button" size="sm" onClick={onApproveAll}>
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Approve all ({pendingCount})</span>
+                </Button>
+              ) : null}
+            </div>
           </div>
 
           <ul className="divide-y divide-[var(--border-hairline)]">
@@ -105,6 +127,10 @@ export function ClientReplyMerge({
                           <span>Proposed {proposal.proposedRequirement.classification}</span>
                         </Badge>
                       )}
+
+                      {proposal.sourceQuestionId ? (
+                        <Badge variant="outline">{proposal.sourceQuestionId}</Badge>
+                      ) : null}
 
                       <Badge variant="outline">{proposal.status}</Badge>
                     </div>
@@ -187,6 +213,13 @@ export function ClientReplyMerge({
             })}
           </ul>
         </div>
+      ) : null}
+
+      {onClearSessionHistory ? (
+        <SessionBriefHistoryPanel
+          versions={sessionVersions}
+          onClearHistory={onClearSessionHistory}
+        />
       ) : null}
     </section>
   );

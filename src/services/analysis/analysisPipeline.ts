@@ -2,7 +2,12 @@ import { buildBriefFromAnalysis } from '../../lib/briefBuilder';
 import { AnalysisResultSchema } from '../../lib/schemas';
 import type { AnalysisObservability, AnalysisResult, ProjectType } from '../../lib/types';
 import { analyzeRequest } from '../../../rules/analyzer';
+import {
+  deduplicateConflicts,
+  verifyAIContradictionProposals,
+} from '../../../rules/contradictions';
 import { detectMissingDecisionsWithTemplates } from '../../../rules/missingDecisions';
+import { applyRequirementTraceability, buildTrustSummary } from '../../../rules/traceability';
 import { generateClientQuestions } from '../../../rules/questions';
 import type { AIService } from '../ai/AIService';
 import { classifyAICandidates } from './classification';
@@ -76,10 +81,19 @@ export async function runAnalysisPipeline(
         ? 'AI provider credentials could not be verified on the server; returned rules-only analysis.'
         : 'AI extraction was unavailable; returned deterministic rules-only analysis.';
 
+    const fallbackTrustSummary = buildTrustSummary(
+      baseline.requirements,
+      baseline.missingDecisions,
+      baseline.conflicts ?? [],
+      baseline.verification,
+      { rulesOnlyFallback: true },
+    );
+
     const result: AnalysisResult = {
       ...baseline,
       status: 'success',
       reviewLevel: 'rules_only',
+      trustSummary: fallbackTrustSummary,
       observability,
       warnings: [...baseline.warnings, fallbackWarning],
     };
@@ -88,7 +102,20 @@ export async function runAnalysisPipeline(
   }
 
   const aiClassified = classifyAICandidates(aiOutcome.data.items, originalText);
-  const mergedRequirements = mergeRequirements(baseline.requirements, aiClassified.classified);
+  const mergedRaw = mergeRequirements(baseline.requirements, aiClassified.classified);
+  const mergedRequirements = applyRequirementTraceability(mergedRaw, baseline.missingDecisions, {
+    sourceDocumentId: 'initial-request',
+    defaultOrigin: 'Rules',
+    timestamp: `${new Date().toISOString().slice(0, 10)}T00:00:00.000Z`,
+  });
+
+  const baselineConflicts = baseline.conflicts ?? [];
+  const aiConflicts = verifyAIContradictionProposals(
+    originalText,
+    aiOutcome.data.conflicts ?? [],
+    baselineConflicts.length + 1,
+  );
+  const mergedConflicts = deduplicateConflicts([...baselineConflicts, ...aiConflicts.verified]);
 
   const missingRecords = detectMissingDecisionsWithTemplates(
     originalText,
@@ -100,7 +127,12 @@ export async function runAnalysisPipeline(
     .map((decision) => missingRecordMap.get(decision.id))
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 
-  const questions = generateClientQuestions(mergedRequirements, dedupedMissingRecords);
+  const questions = generateClientQuestions(
+    mergedRequirements,
+    dedupedMissingRecords,
+    8,
+    mergedConflicts,
+  );
   const brief = buildBriefFromAnalysis(projectType, mergedRequirements, baseline.missingDecisions);
 
   const totalConfirmedVerified = mergedRequirements
@@ -108,12 +140,25 @@ export async function runAnalysisPipeline(
     .every((r) => r.verificationStatus === 'verified' && Boolean(r.sourceQuote));
 
   const verification = {
-    totalChecked: baseline.verification.totalChecked + aiOutcome.data.items.length,
+    totalChecked:
+      baseline.verification.totalChecked +
+      aiOutcome.data.items.length +
+      (aiOutcome.data.conflicts?.length ?? 0),
     verifiedCount: mergedRequirements.filter((r) => r.verificationStatus === 'verified').length,
     demotedCount: baseline.verification.demotedCount + aiClassified.demotedFromExplicitCount,
-    discardedCount: baseline.verification.discardedCount + aiClassified.discardedCount,
+    discardedCount:
+      baseline.verification.discardedCount +
+      aiClassified.discardedCount +
+      aiConflicts.rejectedCount,
     allConfirmedVerified: totalConfirmedVerified,
   };
+
+  const trustSummary = buildTrustSummary(
+    mergedRequirements,
+    baseline.missingDecisions,
+    mergedConflicts,
+    verification,
+  );
 
   const observability: AnalysisObservability = {
     provider: aiOutcome.provider,
@@ -131,6 +176,11 @@ export async function runAnalysisPipeline(
       `${aiClassified.discardedCount} AI candidate(s) were rejected because their quotes could not be verified in the original request.`,
     );
   }
+  if (aiConflicts.rejectedCount > 0) {
+    warnings.push(
+      `${aiConflicts.rejectedCount} AI conflict proposal(s) were rejected because both evidence quotes could not be verified.`,
+    );
+  }
 
   const result: AnalysisResult = {
     status: 'success',
@@ -141,6 +191,8 @@ export async function runAnalysisPipeline(
     requirements: mergedRequirements,
     missingDecisions: baseline.missingDecisions,
     extractedEntities: baseline.extractedEntities,
+    conflicts: mergedConflicts,
+    trustSummary,
     questions,
     brief,
     verification,

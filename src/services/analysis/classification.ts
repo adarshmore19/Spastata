@@ -88,6 +88,9 @@ export function classifyAICandidates(
       verificationStatus: 'verified',
       sourceSpan: span,
       sourceOccurrences: [{ quote: matchedQuote, start: span.start, end: span.end }],
+      sourceDocumentId: 'initial-request',
+      origin: 'AI',
+      approvalStatus: 'Pending',
     });
   }
 

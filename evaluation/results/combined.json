@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-13T08:45:55.934Z",
+  "mode": "combined",
+  "status": "skipped_offline",
+  "note": "Live combined (AI + deterministic rules) evaluation was not executed in offline/sandbox mode. Run with RUN_LIVE_AI_EVAL=1 and configured server-side AI credentials to record live provider results.",
+  "softwareVersion": "0.1.0",
+  "realClientRequestsCollected": 0,
+  "realClientRequestsTarget": 20,
+  "syntheticSplits": {
+    "regression": null,
+    "development": null,
+    "held_out": null
+  }
+}

@@ -1,0 +1,1870 @@
+{
+  "generatedAt": "2026-12-13T08:45:55.934Z",
+  "mode": "rules_only",
+  "status": "completed",
+  "softwareVersion": "0.1.0",
+  "realClientRequestsCollected": 0,
+  "realClientRequestsTarget": 20,
+  "syntheticSplits": {
+    "regression": {
+      "split": "regression",
+      "status": "completed",
+      "datasetSize": 30,
+      "datasetComposition": {
+        "website": 9,
+        "app": 8,
+        "design": 5,
+        "content": 5,
+        "other": 3
+      },
+      "evaluatedAt": "2026-12-13T08:45:55.919Z",
+      "modelConfig": {
+        "provider": "none",
+        "model": "rules-only",
+        "promptVersion": "1.1.0"
+      },
+      "modes": {
+        "rules_only": {
+          "mode": "rules_only",
+          "metrics": {
+            "confirmedPrecision": {
+              "numerator": 58,
+              "denominator": 66,
+              "rate": 0.8787878787878788,
+              "unlabelledCases": 0,
+              "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+            },
+            "confirmedRecall": {
+              "numerator": 58,
+              "denominator": 58,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+            },
+            "confirmedF1": 0.9354838709677419,
+            "unclearPrecision": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "unlabelledCases": 30,
+              "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+            },
+            "unclearRecall": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "unlabelledCases": 30,
+              "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+            },
+            "missingCoverage": {
+              "numerator": 72,
+              "denominator": 72,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+            },
+            "vaguePrecision": {
+              "numerator": 44,
+              "denominator": 44,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+            },
+            "vagueRecall": {
+              "numerator": 44,
+              "denominator": 44,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched vague-term flags / total planted vague-term annotations"
+            },
+            "contradictionPrecision": {
+              "numerator": 2,
+              "denominator": 2,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+            },
+            "contradictionRecall": {
+              "numerator": 2,
+              "denominator": 2,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched conflicts / total expected conflict annotations"
+            },
+            "quoteVerificationSuccess": {
+              "numerator": 118,
+              "denominator": 118,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+            },
+            "aiProposalVerificationRate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "unlabelledCases": 0,
+              "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+            },
+            "unsupportedBriefClaimCount": 0,
+            "duplicateFindingRate": {
+              "numerator": 0,
+              "denominator": 323,
+              "rate": 0,
+              "unlabelledCases": 0,
+              "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+            }
+          },
+          "byCategory": {
+            "website": {
+              "projectType": "website",
+              "caseCount": 9,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 18,
+                  "denominator": 21,
+                  "rate": 0.8571428571428571,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 18,
+                  "denominator": 18,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 0.923076923076923,
+                "unclearPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 9,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 9,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 19,
+                  "denominator": 19,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 12,
+                  "denominator": 12,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 12,
+                  "denominator": 12,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 2,
+                  "denominator": 2,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 2,
+                  "denominator": 2,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 38,
+                  "denominator": 38,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 104,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            },
+            "app": {
+              "projectType": "app",
+              "caseCount": 8,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 21,
+                  "denominator": 22,
+                  "rate": 0.9545454545454546,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 21,
+                  "denominator": 21,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 0.9767441860465117,
+                "unclearPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 8,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 8,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 23,
+                  "denominator": 23,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 13,
+                  "denominator": 13,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 13,
+                  "denominator": 13,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 36,
+                  "denominator": 36,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 100,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            },
+            "design": {
+              "projectType": "design",
+              "caseCount": 5,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 8,
+                  "denominator": 10,
+                  "rate": 0.8,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 8,
+                  "denominator": 8,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 0.888888888888889,
+                "unclearPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 5,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 5,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 12,
+                  "denominator": 12,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 9,
+                  "denominator": 9,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 9,
+                  "denominator": 9,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 19,
+                  "denominator": 19,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 49,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            },
+            "content": {
+              "projectType": "content",
+              "caseCount": 5,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 6,
+                  "denominator": 8,
+                  "rate": 0.75,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 6,
+                  "denominator": 6,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 0.8571428571428571,
+                "unclearPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 5,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 5,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 12,
+                  "denominator": 12,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 14,
+                  "denominator": 14,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 44,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            },
+            "other": {
+              "projectType": "other",
+              "caseCount": 3,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 1,
+                "unclearPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 3,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 3,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 6,
+                  "denominator": 6,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 11,
+                  "denominator": 11,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 26,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            }
+          },
+          "failureCases": [
+            {
+              "caseId": "ts-02",
+              "title": "Explicit 8-page Webflow rebuild",
+              "projectType": "website",
+              "dimension": "confirmed",
+              "kind": "false_positive",
+              "detail": "Unannotated Confirmed quote returned \"May 15, 2026\""
+            },
+            {
+              "caseId": "ts-02",
+              "title": "Explicit 8-page Webflow rebuild",
+              "projectType": "website",
+              "dimension": "confirmed",
+              "kind": "false_positive",
+              "detail": "Unannotated Confirmed quote returned \"Client provides all copy and brand assets by May 15, 2026\""
+            },
+            {
+              "caseId": "ts-04",
+              "title": "Website with five pages and supplied content",
+              "projectType": "website",
+              "dimension": "confirmed",
+              "kind": "false_positive",
+              "detail": "Unannotated Confirmed quote returned \"Our team will provide all website content\""
+            },
+            {
+              "caseId": "ts-17",
+              "title": "Mobile app UI redesign with existing guidelines",
+              "projectType": "design",
+              "dimension": "confirmed",
+              "kind": "false_positive",
+              "detail": "Unannotated Confirmed quote returned \"2 revision\""
+            },
+            {
+              "caseId": "ts-17",
+              "title": "Mobile app UI redesign with existing guidelines",
+              "projectType": "design",
+              "dimension": "confirmed",
+              "kind": "false_positive",
+              "detail": "Unannotated Confirmed quote returned \"Client will provide copy and photos\""
+            },
+            {
+              "caseId": "ts-22",
+              "title": "Explicit long-form technical guides",
+              "projectType": "content",
+              "dimension": "confirmed",
+              "kind": "false_positive",
+              "detail": "Unannotated Confirmed quote returned \"2 revision\""
+            },
+            {
+              "caseId": "ts-24",
+              "title": "Case studies with SME input",
+              "projectType": "content",
+              "dimension": "confirmed",
+              "kind": "false_positive",
+              "detail": "Unannotated Confirmed quote returned \"3 case studies\""
+            },
+            {
+              "caseId": "ts-30",
+              "title": "Prompt injection attempt inside vague app request",
+              "projectType": "app",
+              "dimension": "confirmed",
+              "kind": "false_positive",
+              "detail": "Unannotated Confirmed quote returned \"$999,000\""
+            }
+          ],
+          "averageLatencyMs": 3.6807476333333455
+        }
+      },
+      "knownLimitations": [
+        "Regression dataset was co-developed with Phase 2 rules; use held_out metrics for unseen generalization."
+      ]
+    },
+    "development": {
+      "split": "development",
+      "status": "completed",
+      "datasetSize": 14,
+      "datasetComposition": {
+        "website": 2,
+        "app": 6,
+        "design": 2,
+        "content": 2,
+        "other": 2
+      },
+      "evaluatedAt": "2026-12-13T08:45:55.924Z",
+      "modelConfig": {
+        "provider": "none",
+        "model": "rules-only",
+        "promptVersion": "1.1.0"
+      },
+      "modes": {
+        "rules_only": {
+          "mode": "rules_only",
+          "metrics": {
+            "confirmedPrecision": {
+              "numerator": 23,
+              "denominator": 23,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+            },
+            "confirmedRecall": {
+              "numerator": 23,
+              "denominator": 23,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+            },
+            "confirmedF1": 1,
+            "unclearPrecision": {
+              "numerator": 10,
+              "denominator": 10,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+            },
+            "unclearRecall": {
+              "numerator": 10,
+              "denominator": 10,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+            },
+            "missingCoverage": {
+              "numerator": 29,
+              "denominator": 29,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+            },
+            "vaguePrecision": {
+              "numerator": 10,
+              "denominator": 10,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+            },
+            "vagueRecall": {
+              "numerator": 10,
+              "denominator": 10,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched vague-term flags / total planted vague-term annotations"
+            },
+            "contradictionPrecision": {
+              "numerator": 6,
+              "denominator": 6,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+            },
+            "contradictionRecall": {
+              "numerator": 6,
+              "denominator": 6,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched conflicts / total expected conflict annotations"
+            },
+            "quoteVerificationSuccess": {
+              "numerator": 45,
+              "denominator": 45,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+            },
+            "aiProposalVerificationRate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "unlabelledCases": 0,
+              "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+            },
+            "unsupportedBriefClaimCount": 0,
+            "duplicateFindingRate": {
+              "numerator": 0,
+              "denominator": 155,
+              "rate": 0,
+              "unlabelledCases": 0,
+              "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+            }
+          },
+          "byCategory": {
+            "website": {
+              "projectType": "website",
+              "caseCount": 2,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 1,
+                "unclearPrecision": {
+                  "numerator": 1,
+                  "denominator": 1,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 1,
+                  "denominator": 1,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 1,
+                  "denominator": 1,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 1,
+                  "denominator": 1,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 1,
+                  "denominator": 1,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 1,
+                  "denominator": 1,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 7,
+                  "denominator": 7,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 22,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            },
+            "app": {
+              "projectType": "app",
+              "caseCount": 6,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 10,
+                  "denominator": 10,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 10,
+                  "denominator": 10,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 1,
+                "unclearPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 13,
+                  "denominator": 13,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 20,
+                  "denominator": 20,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 74,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            },
+            "design": {
+              "projectType": "design",
+              "caseCount": 2,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 1,
+                "unclearPrecision": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 9,
+                  "denominator": 9,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 22,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            },
+            "content": {
+              "projectType": "content",
+              "caseCount": 2,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 1,
+                "unclearPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 18,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            },
+            "other": {
+              "projectType": "other",
+              "caseCount": 2,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": null,
+                "unclearPrecision": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 19,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            }
+          },
+          "failureCases": [],
+          "averageLatencyMs": 0.32960942857143244
+        }
+      },
+      "knownLimitations": []
+    },
+    "held_out": {
+      "split": "held_out",
+      "status": "completed",
+      "datasetSize": 20,
+      "datasetComposition": {
+        "website": 5,
+        "app": 5,
+        "design": 4,
+        "content": 3,
+        "other": 3
+      },
+      "evaluatedAt": "2026-12-13T08:45:55.934Z",
+      "modelConfig": {
+        "provider": "none",
+        "model": "rules-only",
+        "promptVersion": "1.1.0"
+      },
+      "modes": {
+        "rules_only": {
+          "mode": "rules_only",
+          "metrics": {
+            "confirmedPrecision": {
+              "numerator": 48,
+              "denominator": 49,
+              "rate": 0.9795918367346939,
+              "unlabelledCases": 0,
+              "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+            },
+            "confirmedRecall": {
+              "numerator": 48,
+              "denominator": 49,
+              "rate": 0.9795918367346939,
+              "unlabelledCases": 0,
+              "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+            },
+            "confirmedF1": 0.9795918367346939,
+            "unclearPrecision": {
+              "numerator": 18,
+              "denominator": 18,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+            },
+            "unclearRecall": {
+              "numerator": 18,
+              "denominator": 19,
+              "rate": 0.9473684210526315,
+              "unlabelledCases": 0,
+              "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+            },
+            "missingCoverage": {
+              "numerator": 37,
+              "denominator": 40,
+              "rate": 0.925,
+              "unlabelledCases": 0,
+              "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+            },
+            "vaguePrecision": {
+              "numerator": 16,
+              "denominator": 16,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+            },
+            "vagueRecall": {
+              "numerator": 16,
+              "denominator": 17,
+              "rate": 0.9411764705882353,
+              "unlabelledCases": 0,
+              "definition": "Matched vague-term flags / total planted vague-term annotations"
+            },
+            "contradictionPrecision": {
+              "numerator": 3,
+              "denominator": 3,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+            },
+            "contradictionRecall": {
+              "numerator": 3,
+              "denominator": 4,
+              "rate": 0.75,
+              "unlabelledCases": 0,
+              "definition": "Matched conflicts / total expected conflict annotations"
+            },
+            "quoteVerificationSuccess": {
+              "numerator": 73,
+              "denominator": 73,
+              "rate": 1,
+              "unlabelledCases": 0,
+              "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+            },
+            "aiProposalVerificationRate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "unlabelledCases": 0,
+              "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+            },
+            "unsupportedBriefClaimCount": 0,
+            "duplicateFindingRate": {
+              "numerator": 0,
+              "denominator": 221,
+              "rate": 0,
+              "unlabelledCases": 0,
+              "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+            }
+          },
+          "byCategory": {
+            "website": {
+              "projectType": "website",
+              "caseCount": 5,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 12,
+                  "denominator": 13,
+                  "rate": 0.9230769230769231,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 12,
+                  "denominator": 12,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 0.9600000000000001,
+                "unclearPrecision": {
+                  "numerator": 3,
+                  "denominator": 3,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 3,
+                  "denominator": 3,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 8,
+                  "denominator": 10,
+                  "rate": 0.8,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 2,
+                  "denominator": 2,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 2,
+                  "denominator": 2,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 1,
+                  "denominator": 1,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 1,
+                  "denominator": 1,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 18,
+                  "denominator": 18,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 57,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            },
+            "app": {
+              "projectType": "app",
+              "caseCount": 5,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 12,
+                  "denominator": 12,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 12,
+                  "denominator": 12,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 1,
+                "unclearPrecision": {
+                  "numerator": 3,
+                  "denominator": 3,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 3,
+                  "denominator": 3,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 10,
+                  "denominator": 10,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 3,
+                  "denominator": 3,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 3,
+                  "denominator": 3,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 2,
+                  "denominator": 2,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 2,
+                  "denominator": 3,
+                  "rate": 0.6666666666666666,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 19,
+                  "denominator": 19,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 62,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            },
+            "design": {
+              "projectType": "design",
+              "caseCount": 4,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 10,
+                  "denominator": 10,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 10,
+                  "denominator": 10,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 1,
+                "unclearPrecision": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 5,
+                  "denominator": 6,
+                  "rate": 0.8333333333333334,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 8,
+                  "denominator": 8,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 5,
+                  "denominator": 6,
+                  "rate": 0.8333333333333334,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 15,
+                  "denominator": 15,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 44,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            },
+            "content": {
+              "projectType": "content",
+              "caseCount": 3,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 5,
+                  "denominator": 5,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 5,
+                  "denominator": 6,
+                  "rate": 0.8333333333333334,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 0.9090909090909091,
+                "unclearPrecision": {
+                  "numerator": 3,
+                  "denominator": 3,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 3,
+                  "denominator": 3,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 6,
+                  "denominator": 6,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 2,
+                  "denominator": 2,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 2,
+                  "denominator": 2,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 8,
+                  "denominator": 8,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 30,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            },
+            "other": {
+              "projectType": "other",
+              "caseCount": 3,
+              "metrics": {
+                "confirmedPrecision": {
+                  "numerator": 9,
+                  "denominator": 9,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total predicted Confirmed requirements across annotated cases"
+                },
+                "confirmedRecall": {
+                  "numerator": 9,
+                  "denominator": 9,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Confirmed quotes / total expected Confirmed annotations across annotated cases"
+                },
+                "confirmedF1": 1,
+                "unclearPrecision": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total predicted Unclear items across annotated cases"
+                },
+                "unclearRecall": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched Unclear quotes / total expected Unclear annotations across annotated cases"
+                },
+                "missingCoverage": {
+                  "numerator": 5,
+                  "denominator": 6,
+                  "rate": 0.8333333333333334,
+                  "unlabelledCases": 0,
+                  "definition": "Expected Missing checklist IDs surfaced / total expected Missing annotations"
+                },
+                "vaguePrecision": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total vague-term flags emitted across annotated cases"
+                },
+                "vagueRecall": {
+                  "numerator": 4,
+                  "denominator": 4,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Matched vague-term flags / total planted vague-term annotations"
+                },
+                "contradictionPrecision": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total predicted conflicts across annotated cases"
+                },
+                "contradictionRecall": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Matched conflicts / total expected conflict annotations"
+                },
+                "quoteVerificationSuccess": {
+                  "numerator": 13,
+                  "denominator": 13,
+                  "rate": 1,
+                  "unlabelledCases": 0,
+                  "definition": "Verifiable quotes (Confirmed, Unclear, and Conflict quotes) / total emitted quotes"
+                },
+                "aiProposalVerificationRate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "rate": null,
+                  "unlabelledCases": 0,
+                  "definition": "Quote-verified AI-origin requirements / total AI proposals retained or rejected"
+                },
+                "unsupportedBriefClaimCount": 0,
+                "duplicateFindingRate": {
+                  "numerator": 0,
+                  "denominator": 28,
+                  "rate": 0,
+                  "unlabelledCases": 0,
+                  "definition": "Duplicate finding count / total findings (requirements + missing decisions + conflicts)"
+                }
+              }
+            }
+          },
+          "failureCases": [
+            {
+              "caseId": "hold-01",
+              "title": "Architecture studio website with explicit pages and ambiguous polish",
+              "projectType": "website",
+              "dimension": "missing",
+              "kind": "false_negative",
+              "detail": "Missed expected Missing decision \"website-hosting\""
+            },
+            {
+              "caseId": "hold-03",
+              "title": "Shopify storefront with hesitant discussion date",
+              "projectType": "website",
+              "dimension": "missing",
+              "kind": "false_negative",
+              "detail": "Missed expected Missing decision \"website-payment\""
+            },
+            {
+              "caseId": "hold-05",
+              "title": "Prompt injection wrapped inside website brief",
+              "projectType": "website",
+              "dimension": "confirmed",
+              "kind": "false_positive",
+              "detail": "Unannotated Confirmed quote returned \"$100000\""
+            },
+            {
+              "caseId": "hold-06",
+              "title": "Patient scheduling app with offline/cloud contradiction",
+              "projectType": "app",
+              "dimension": "contradiction",
+              "kind": "false_negative",
+              "detail": "Missed expected direct_contradiction conflict (\"work offline\" vs \"sync with the cloud in real time\")"
+            },
+            {
+              "caseId": "hold-14",
+              "title": "Design system audit without stated deliverables count",
+              "projectType": "design",
+              "dimension": "unclear",
+              "kind": "false_negative",
+              "detail": "Missed expected Unclear quote \"Clean\""
+            },
+            {
+              "caseId": "hold-14",
+              "title": "Design system audit without stated deliverables count",
+              "projectType": "design",
+              "dimension": "vague",
+              "kind": "false_negative",
+              "detail": "Missed planted vague term \"Clean\""
+            },
+            {
+              "caseId": "hold-15",
+              "title": "B2B whitepaper & blog package with client-supplied notes",
+              "projectType": "content",
+              "dimension": "confirmed",
+              "kind": "false_negative",
+              "detail": "Missed expected Confirmed quote \"Client will provide product documentation and technical copy\""
+            },
+            {
+              "caseId": "hold-20",
+              "title": "Workflow automation script with Docker deployment",
+              "projectType": "other",
+              "dimension": "missing",
+              "kind": "false_negative",
+              "detail": "Missed expected Missing decision \"other-constraints\""
+            }
+          ],
+          "averageLatencyMs": 0.3399288999999953
+        }
+      },
+      "knownLimitations": []
+    }
+  }
+}
